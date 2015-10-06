@@ -30,7 +30,7 @@ So you get a CX copy? It's usually located in $HOME/work like in bolkhov's machi
 </ul>
 <br>
 Now you need to build CX... there is some docs: 4cx/src/doc/ and cx/src/doc/short.html for CXv2.
-But it will take some time to cut through...Just take this <a href="cx_build">scripts</a>.
+But it will take some time to cut through...Just take this <a href="https://github.com/femanov/pycx/tree/master/doc/cx_build">scripts</a>.
 make_all.sh - to make CX, clean_all.sh - to clean it and makelog.sh - to make build log for
 Dmitry Bolkhovitianov if build unsuccessful.<br> Put this scripts to you CX dir, change CXDIR
 variable inside make_all.sh, clean_all.sh and build CX.<br>
