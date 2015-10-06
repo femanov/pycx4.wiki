@@ -3,7 +3,7 @@
 cda is channel acsess C library for CX control system software.
 This library is binded with Cython to provide python interface.
 It'is assumed that reader has basic knowledge in Linux, Python, and CXv4.
-<a href="cx4beginerguide.html">Read this to get started with CX</a>
+<a href="cx4beginerguide">Read this to get started with CX</a>
 
 <h3>Required environment:</h3>
 <ul>
