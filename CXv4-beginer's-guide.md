@@ -16,8 +16,7 @@ Or just contact Dmitry Bolkhovitianov, and ask him where to get CX and why no pu
 Don't forget to eat his brain.<br>
 <br>
 So you get a CX copy? It's usually located in $HOME/work like in bolkhov's machine or archive.<br>
-- But what the fuck? I have my own work and do not want to install any distribs to work...<br>
-- Ok. just create any dir you want and put there following dirs from bolkhov's work:<br>
+But what the fuck? I have my own work and do not want to install any distribs to work...Ok. just create any dir you want and put there following dirs from bolkhov's work:<br>
 <ul>
     <li>4cx - CXv4 it self, you going to work with</li>
     <li>hw4cx - drivers, basic screens</li>
