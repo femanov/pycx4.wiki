@@ -74,20 +74,21 @@ Common for channels:<br>
 <b>setValue(value)</b> - function to set a value (number for scalars or numpy array for vchan)<br>
 <b>valueMeasured, valueChanged</b> - signals to connect your callbacks<br>
 <br>
-CX dtype - is a specially coded int, is's better to use following constants:<br>
-PY_CXDTYPE_INT8<br>
-PY_CXDTYPE_INT16<br>
-PY_CXDTYPE_INT32<br>
-PY_CXDTYPE_INT64<br>
-PY_CXDTYPE_UINT8<br>
-PY_CXDTYPE_UINT16<br>
-PY_CXDTYPE_UINT32<br>
-PY_CXDTYPE_UINT64<br>
-PY_CXDTYPE_SINGLE<br>
-PY_CXDTYPE_DOUBLE<br>
-PY_CXDTYPE_TEXT<br>
-PY_CXDTYPE_UCTEXT<br>
-
+CX dtype - is a specially coded int, is's better to use following constants:
+```
+PY_CXDTYPE_INT8
+PY_CXDTYPE_INT16
+PY_CXDTYPE_INT32
+PY_CXDTYPE_INT64
+PY_CXDTYPE_UINT8
+PY_CXDTYPE_UINT16
+PY_CXDTYPE_UINT32
+PY_CXDTYPE_UINT64
+PY_CXDTYPE_SINGLE
+PY_CXDTYPE_DOUBLE
+PY_CXDTYPE_TEXT
+PY_CXDTYPE_UCTEXT
+```
 <br>
 there are also some cython-only classes (python-unusable):<br>
 <b>cda_object</b> - generalised cda object with callback data keeping.
