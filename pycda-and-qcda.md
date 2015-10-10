@@ -129,7 +129,7 @@ cda.py_sl_main_loop() # run main loop
 <br>
 The same example for Qt:<br>
 
-'''Python
+'''python
 #!/usr/bin/env python
 import sys
 from PyQt4 import QtCore # import PyQt
