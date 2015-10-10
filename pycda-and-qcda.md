@@ -1,6 +1,6 @@
-
-<h2>Introduction</h2>
-cda is channel acsess C library for CX control system software.
+# Introduction
+CX is a modular 
+ cda is CX data acsess C library.
 This library is binded with Cython to provide python interface.
 It'is assumed that reader has basic knowledge in Linux, Python, and CXv4.
 <a href="CXv4 beginer's guide">Read this to get started with CX</a>
