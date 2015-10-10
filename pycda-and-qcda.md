@@ -1,9 +1,5 @@
-# Introduction
-CX is a modular 
- cda is CX data acsess C library.
-This library is binded with Cython to provide python interface.
-It'is assumed that reader has basic knowledge in Linux, Python, and CXv4.
-<a href="CXv4 beginer's guide">Read this to get started with CX</a>
+## Introduction
+CX is a modular control system framework. CDA - CX Data Access C library. This library is binded with Cython to provide high performance Python interface to users. It'is assumed that reader has basic knowledge in Linux, Python, and CX. If you are'n familiar with CX [start here](CXv4 beginer's guide)
 
 <h3>Required environment:</h3>
 <ul>
