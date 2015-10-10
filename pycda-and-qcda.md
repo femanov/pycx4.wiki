@@ -1,7 +1,7 @@
 ## Introduction
 CX is a modular control system framework. CDA - CX Data Access C library. This library is binded with Cython to provide high performance Python interface to users. It'is assumed that reader has basic knowledge in Linux, Python, and CX. If you are'n familiar with CX [start here](CXv4 beginer's guide)
 
-<h3>Required environment:</h3>
+## Required environment:
 <ul>
 <li>modern version of cx4, compiled for you machine.
 <li>Python 2.6+/ 3.x (2.7 - will work, 2.6.x need some tests, 3.x - will work)
@@ -130,10 +130,8 @@ chan.valueMeasured.connect(printval)   # connect our collback to channel's signa
 
 cda.py_sl_main_loop() # run main loop
 </pre>
-<hr>
 <br>
 The same example for Qt:<br>
-<hr>
 <pre>
 #!/usr/bin/env python
 import sys
