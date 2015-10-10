@@ -21,7 +21,8 @@ the same API. There are few differences:
 
 * Import the one you need. `import pycda` or `import qcda`
 * Run application main loop (event loop):
-For PyQt app:
+
+for PyQt app:
 ```python
 app = QtCore.QCoreApplication(sys.argv)
 (...your code here...)
