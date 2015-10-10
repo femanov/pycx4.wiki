@@ -22,18 +22,18 @@ the same API. There are few differences:
 * Import the one you need. `import pycda` or `import qcda`
 * Run application main loop (event loop):
 
-   for PyQt app:
+for PyQt app:
 ```python
    app = QtCore.QCoreApplication(sys.argv)
    (...your code here...)
    app.exec_()
 ```
-    for console app:
+for console app:
 ```python
    (...your code here...)
    pycda.py_sl_main_loop()
 ```
-* Signals are <i>pyqtSignal</i> for Qt-version, and <i>cda_cignal</i> for console version. <i>cda_cignal</i> interface is like <i>pyqtSignal</i> one - connect, disconnect and emit with the same usage way. But two <i>cda_cignal</i> can't be connected and <i>cda_cignal</i> always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
+* Signals are `pyqtSignal` for Qt-version, and `cda_signal` for console version. `cda_cignal` interface is like `pyqtSignal` one - connect, disconnect and emit with the same usage way. But two `cda_cignal` can't be directly connected and `cda_cignal` always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
 
 Current implementation of `cda_signal` quite low level and performance-optimized. It don't keep a python's references to connected functions, and check if the function is callable only when you connecting it. Destruction of connected function will crash you program.
 
@@ -44,20 +44,15 @@ pycda few times faster than qcda depending on test conditions and hardware
 C cda provide a set of functions to operate with contecxts and channels.
 First you have to create context which stores default name prefix and has some servers-timing callbacks.
 Than you can populate context with channels - io units which give you interface to data
-(read/write, callback for events like data update).<br>
+(read/write, callback for events like data update).
+
 This logic propagated to Python, but there are few differences:
-<ul>
-    <li>Context and channels are level higher then corresponding entities from C.
-        They automatize data acquisition which is manual at C cda level.</li>
-    <li>Context is'n required in python. If you create channel without context default context is used,
-        with default name prefix 'cx::' - using CXv4 protocol by default.</li>
-    <li>C cda don't makes a difference in channel kind, but pycda has three kinds of channels:
-        scalar channel, scalar double channel and vector channel. Channels have almost the same interface,
-        but internal work significantly different for each case.</li>
-    <li>cda formulas are not implemented yet.</li>
-</ul>
-<br>
-<h3>module reference</h3>
+* Context and channels are level higher then corresponding entities from C. They automatize data acquisition which is manual at C cda level.
+* Context is'n required in python. If you create channel without context default context is used, with default name prefix 'cx::' - using CXv4 protocol by default.
+* C cda don't makes a difference in channel kind, but pycda has three kinds of channels: scalar channel, scalar double channel and vector channel. Channels have almost the same interface, but internal work significantly different for each case.
+* cda formulas are not implemented yet.
+
+### module reference
 <h4>pycda specific reference</h4>
 <b>py_sl_main_loop()</b> - run CX scheduler main loop. Use it to start main loop of pycda app.<BR>
 <b>py_sl_break()</b> - break CX scheduler main loop. CX sheduler do not know about python's sis.exit(), and will ignore it.
