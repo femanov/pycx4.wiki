@@ -28,8 +28,7 @@ the same API. There are few differences:
    (...your code here...)
    app.exec_()
 ```
-
-   for console app:
+    for console app:
 ```python
    (...your code here...)
    pycda.py_sl_main_loop()
