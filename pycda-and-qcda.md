@@ -21,15 +21,17 @@ the same API. There are few differences:
 
 * Import the one you need. `import pycda` or `import qcda`
 * Run application main loop (event loop):
-  For PyQt app:
+For PyQt app:
 ```python
-        app = QtCore.QCoreApplication(sys.argv)
-        (...your code here...)
-        app.exec_()
+app = QtCore.QCoreApplication(sys.argv)
+(...your code here...)
+app.exec_()
 ```
-        for console app:<br><br>
-        <i>(...your code here...)<br>
-        pycda.py_sl_main_loop()</i>
+for console app:
+```python
+(...your code here...)
+pycda.py_sl_main_loop()
+```
 * Signals are <i>pyqtSignal</i> for Qt-version, and <i>cda_cignal</i> for console version. <i>cda_cignal</i> interface is like <i>pyqtSignal</i> one - connect, disconnect and emit with the same usage way. But two <i>cda_cignal</i> can't be connected and <i>cda_cignal</i> always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
 
 Current implementation of `cda_signal` quite low level and performance-optimized. It don't keep a python's references to connected functions, and check if the function is callable only when you connecting it. Destruction of connected function will crash you program.
