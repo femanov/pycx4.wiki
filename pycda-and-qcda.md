@@ -18,9 +18,9 @@ Module can be build with Python's distutils:
 ### general notes
 There are console and Qt versions of extension, named pycda and qcda, wich provide almost
 the same API. There are few differences:
-<ul>
-    <li>Import the one you need.<br> <i>import pycda</i><br>or<br><i>import qcda</i></li><br>
-    <li>Run application main loop (event loop):<br>For PyQt app:<br><br>
+
+* Import the one you need.<br> <i>import pycda</i><br>or<br><i>import qcda</i></li><br>
+* Run application main loop (event loop):<br>For PyQt app:<br><br>
         <i>app = QtCore.QCoreApplication(sys.argv)<br>
         (...your code here...)<br>
         app.exec_()
@@ -29,22 +29,13 @@ the same API. There are few differences:
         for console app:<br><br>
         <i>(...your code here...)<br>
         pycda.py_sl_main_loop()</i>
-    </li><br>
-    <li>Signals are <i>pyqtSignal</i> for Qt-version, and <i>cda_cignal</i> for console version. <i>cda_cignal</i>
-        interface is like <i>pyqtSignal</i> one - connect, disconnect and emit with tha same usage way.
-        But two <i>cda_cignal</i> can't be connected and <i>cda_cignal</i> always emitted with one parameter
-        (which is python's object - used to pass reference to sender).
-        This similarity made in order to make console code compatible to Qt's one and avoid possible programmer
-        confusion.</li>
-</ul>
-<br>
-Current implementation of <i>cda_signal</i> quite low level and performance-optimised.
-it don't keep a python's references to connected functions, and check if the function
-is callable only when you connecting it. Destruction of connected function will crash you programm.<br>
+* Signals are <i>pyqtSignal</i> for Qt-version, and <i>cda_cignal</i> for console version. <i>cda_cignal</i> interface is like <i>pyqtSignal</i> one - connect, disconnect and emit with the same usage way. But two <i>cda_cignal</i> can't be connected and <i>cda_cignal</i> always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
 
-pycda few times faster than qcda depending on test conditions and hardware<br><br>
+Current implementation of `cda_signal` quite low level and performance-optimized. It don't keep a python's references to connected functions, and check if the function is callable only when you connecting it. Destruction of connected function will crash you program.
 
-<H3>Work logic, difference with C cda</H3>
+pycda few times faster than qcda depending on test conditions and hardware
+
+### Work logic, difference with C cda
 
 C cda provide a set of functions to operate with contecxts and channels.
 First you have to create context which stores default name prefix and has some servers-timing callbacks.
@@ -106,8 +97,7 @@ Base class for cda_context and cda_base_chan<br>
 
 <h4>Examples</h4>
 simple pycda example:
-<hr>
-<pre>
+```python
 #!/usr/bin/env python
 import pycx.pycda as cda # Let's import pycda
 
@@ -125,10 +115,8 @@ chan = cda.schan("localhost:1.name.0") # register a channel with given name
 chan.valueMeasured.connect(printval)   # connect our collback to channel's signal
 
 cda.py_sl_main_loop() # run main loop
-</pre>
-<br>
-The same example for Qt:<br>
-
+```
+The same example for Qt:
 ```python
 #!/usr/bin/env python
 import sys
