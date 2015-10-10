@@ -19,13 +19,12 @@ Module can be build with Python's distutils:
 There are console and Qt versions of extension, named pycda and qcda, wich provide almost
 the same API. There are few differences:
 
-* Import the one you need.<br> <i>import pycda</i><br>or<br><i>import qcda</i></li><br>
-* Run application main loop (event loop):<br>For PyQt app:<br><br>
-        <i>app = QtCore.QCoreApplication(sys.argv)<br>
-        (...your code here...)<br>
-        app.exec_()
-        </i><br>
-        <br>
+* Import the one you need. `import pycda` or `import qcda`
+* Run application main loop (event loop):
+        For PyQt app:
+        'app = QtCore.QCoreApplication(sys.argv)
+        (...your code here...)
+        app.exec_()'
         for console app:<br><br>
         <i>(...your code here...)<br>
         pycda.py_sl_main_loop()</i>
