@@ -28,6 +28,7 @@ the same API. There are few differences:
    (...your code here...)
    app.exec_()
 ```
+
    for console app:
 ```python
    (...your code here...)
