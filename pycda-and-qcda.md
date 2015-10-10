@@ -54,14 +54,13 @@ This logic propagated to Python, but there are few differences:
 
 ### module reference
 <h4>pycda specific reference</h4>
-<b>py_sl_main_loop()</b> - run CX scheduler main loop. Use it to start main loop of pycda app.<BR>
-<b>py_sl_break()</b> - break CX scheduler main loop. CX sheduler do not know about python's sis.exit(), and will ignore it.
-Use this function instead<br>
+[py_sl_main_loop()] - run CX scheduler main loop. Use it to start main loop of pycda app.
+[py_sl_break()] - break CX scheduler main loop. CX sheduler do not know about python's [sis.exit()], and will ignore it. Use this function instead<br>
 <a href="cda_signal.html">cda_signal</a> - multi-callback-handler class. it's interface looks like pyqtSignals,
 but there are some significant differences.
 For simple use there are <b>connect(python-callable)</b> and <b>disconnect(python-callable)</b> methods.
 
-<h4>pycda and qcda common classes and functions</h4>
+#### pycda and qcda common classes and functions
 
 <a href="cda_context.html">cda_context</a> - cda context class<br>
 <a href="sdchan.html">sdchan(name, context=None)</a> - scalar double channel class<br>
