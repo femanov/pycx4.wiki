@@ -129,7 +129,7 @@ cda.py_sl_main_loop() # run main loop
 <br>
 The same example for Qt:<br>
 
-'''python
+```python
 #!/usr/bin/env python
 import sys
 from PyQt4 import QtCore # import PyQt
@@ -151,6 +151,6 @@ chan = cda.schan("localhost:1.name.0") # register a channel with given name
 chan.valueMeasured.connect(printval)   # connect our collback to channel's signal
 
 sys.exit(app.exec_()) # run main loop
-'''
+```
 <hr>
 <br>
