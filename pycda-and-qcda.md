@@ -2,14 +2,11 @@
 CX is a modular control system framework. CDA - CX Data Access C library. This library is binded with Cython to provide high performance Python interface to users. It'is assumed that reader has basic knowledge in Linux, Python, and CX. If you are'n familiar with CX [start here](CXv4 beginer's guide)
 
 ## Required environment:
-<ul>
-<li>modern version of cx4, compiled for you machine.
-<li>Python 2.6+/ 3.x (2.7 - will work, 2.6.x need some tests, 3.x - will work)
-<li>numpy 1.7+ (Vector channels use it. Tested with numpy 1.9)
-<li>Cython 0.15+ should work (tested with 0.17, 0.23)
-<li>Qt4 + PyQt4 for binding to PyQt apps (was tested and working
-  with Qt5 + PyQt5, but required to build Qcxscheduler with Qt5)
-</ul>
+* modern version of cx4, compiled for you machine.
+* Python 2.6 / 3.x (2.7 - will work, 2.6.x need some tests, 3.x - will work)
+* numpy 1.7 (Vector channels use it. Tested with numpy 1.9)
+* Cython 0.15 should work (tested with 0.17, 0.23)
+* Qt4 PyQt4 for binding to PyQt apps (was tested and working with Qt5 PyQt5, but required to build Qcxscheduler with Qt5)
 
 <h2>1. Installation</h2>
 Module can be build with Python's distutils:<br>
