@@ -1,1 +1,0 @@
-<a href="CXv4 beginer's guide">Get started with CX</a>
