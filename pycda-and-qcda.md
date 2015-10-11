@@ -60,18 +60,18 @@ This logic propagated to Python, but there are few differences:
 
 #### pycda and qcda common classes and functions
 
-<a href="cda_context.html">cda_context</a> - cda context class<br>
-<a href="sdchan.html">sdchan(name, context=None)</a> - scalar double channel class<br>
-<a href="schan.html">schan(name, context=None, dtype=CXDTYPE_DOUBLE)</a> - general scalar channel class<br>
-<a href="vchan.html">vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)</a> - vector channel class<br>
-<br>
-Common for channels:<br>
-<b>val</b> - a channel last-known value (will return corresponding python's type or numpy array for vchan)<br>
-<b>time</b> - server provided update time, int64 in microseconds from unix epoch<br>
-<b>setValue(value)</b> - function to set a value (number for scalars or numpy array for vchan)<br>
-<b>valueMeasured, valueChanged</b> - signals to connect your callbacks<br>
-<br>
-CX dtype - is a specially coded int, is's better to use following constants:
+[cda_context](cda_context-context) - cda context class  
+[sdchan(name, context=None)](sdchan-class) - scalar double channel class  
+[schan(name, context=None, dtype=CXDTYPE_DOUBLE)](schan-class) - general scalar channel class  
+[vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)](vchan-class) - vector channel class  
+
+Common for all channels:  
+**val** - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
+**time** - server provided update time, int64 in microseconds from unix epoch  
+**setValue(value)** - function to set a value (number for scalars or numpy array for vchan)  
+**valueMeasured, valueChanged** - signals to connect your callbacks  
+
+CX dtype - is a specially coded int, is's better to use following constants:  
 ```
 PY_CXDTYPE_INT8
 PY_CXDTYPE_INT16
@@ -86,14 +86,12 @@ PY_CXDTYPE_DOUBLE
 PY_CXDTYPE_TEXT
 PY_CXDTYPE_UCTEXT
 ```
-<br>
-there are also some cython-only classes (python-unusable):<br>
-<b>cda_object</b> - generalised cda object with callback data keeping.
-Base class for cda_context and cda_base_chan<br>
-<b>cda_base_chan</b> - base class for all channel classes.
+There are also some cython-only classes (python-unusable):  
+**cda_object** - generalized cda object with callback data keeping. Base class for cda_context and cda_base_chan.  
+**cda_base_chan** - base class for all channel classes.
 
-<h4>Examples</h4>
-simple pycda example:
+Examples:  
+simple pycda example:  
 ```python
 #!/usr/bin/env python
 import pycx.pycda as cda # Let's import pycda
@@ -137,5 +135,4 @@ chan.valueMeasured.connect(printval)   # connect our collback to channel's signa
 
 sys.exit(app.exec_()) # run main loop
 ```
-<hr>
-<br>
+
