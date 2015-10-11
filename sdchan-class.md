@@ -1,4 +1,4 @@
-Inheritance chain: cda_object -> cda_base_chan -> cda_sigbase_chan -> sdchan
+**Inheritance chain:** cda_object -> cda_base_chan -> cda_sigbase_chan -> sdchan
 
 This class is single double value performance optimized channel. Instances of this class registers required cda events to track time/value of selected control system channel. You can get information about channel trough it's properties. All the properties are read-only. It's an error if you try to assign properties If you need a notifications use instance signals.
 
