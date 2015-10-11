@@ -21,17 +21,15 @@ self-defined:
 Methods:  
 `__cinit__(self, str name, object context=None)`  
 `__str__(self)`  
-setValue(self, double value) - request to set channel value  
-setTolerance(self, double new_tolerance) - set channel change Tolerance,  
-if abs(val - prev_val) > tolerance then value changed.  
+`setValue(self, double value)` - request to set channel value  
+`setTolerance(self, double new_tolerance)` - set channel change Tolerance, if abs(val - prev_val) > tolerance then value changed.  
 
 Signals:  
-valueMeasured(self) - emitted when new value arrived  
-valueChanged(self) - emitted when value changed  
+`valueMeasured(self)` - emitted when new value arrived  
+`valueChanged(self)` - emitted when value changed  
 
-Signals can be cda_signal or pyqtSignal depending on what you use pycda or cda.<br>
+Signals can be `cda_signal` or `pyqtSignal` depending on what you use pycda or cda.  
 sdchan don't inherit Qobject in qcda, encapsulation is used to bring pyqtSignals to
 channel-like classes. Instance that emitted a signal will be passed as only argument to
-connected functions.<br>
-Double in methods means that what ever you give will be casted to double.
-If it's not possible it's an error.
+connected functions.  
+Double in methods means that what ever you give will be casted to double. If it's not possible it's an error.
