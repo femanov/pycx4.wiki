@@ -5,65 +5,60 @@ CX server is using channels (input/output units) in order to provide program-to-
 communications in a control system (programs here are drivers, GUIs, services, etc).
 Channel is a piece of server's memory that you can read, write, and have events that it's updated.
 You need to get working server and a simple client to see how this works.
-Let's consider how to make them to work.<br>
-<br>
-First you need to get CX distribution. Currently there is no repository with CX,
-you can search for it yourself in following places:
-oper@linac3:work - current place where control room's copy is
-oper@linac3:DISTR - some archives... w.... - contains work (where CX is located).<br>
-<br>
+Let's consider how to make them to work.
+
+First you need to get CX distribution. Currently there is no repository with CX, you can search for it yourself in following places:  
+oper@linac3:work - current place where control room's copy is.  
+oper@linac3:DISTR - some archives... w.... - contains work (where CX is located).  
+
 Or just contact Dmitry Bolkhovitianov, and ask him where to get CX and why no public repository.
-Don't forget to eat his brain.<br>
-<br>
-So you get a CX copy? It's usually located in $HOME/work like in bolkhov's machine or archive.<br>
-But what the fuck? I have my own work and do not want to install any distribs to work...Ok. just create any dir you want and put there following dirs from bolkhov's work:<br>
-<ul>
-    <li>4cx - CXv4 it self, you going to work with</li>
-    <li>hw4cx - drivers, basic screens</li>
-    <li>sw4cx - control rooms software</li>
-    <li>cx - CXv2, some parts of it in use yet. May be needed to access old servers</li>
-    <li>v2hw - CXv2 drivers, </li>
-    <li>qult - CXv2 control room software
-    <li>uspci - driver for PCI</li>
-    <li>bpms - bpms by Rogovsky</li>
-</ul>
-<br>
+Don't forget to eat his brain.
+
+So you get a CX copy? It's usually located in $HOME/work like in bolkhov's machine or archive.
+But I have my own work and do not want to install any distributions to work...Ok. just create any dir you want and put there following dirs from bolkhov's work:
+* 4cx - CXv4 it self, you going to work with
+* hw4cx - drivers, basic screens
+* sw4cx - control rooms software
+* cx - CXv2, some parts of it in use yet. May be needed to access old servers
+* v2hw - CXv2 drivers,
+* qult - CXv2 control room software
+* uspci - driver for PCI
+* bpms - bpms by Rogovsky
+
 Now you need to build CX... there is some docs: 4cx/src/doc/ and cx/src/doc/short.html for CXv2.
 But it will take some time to cut through...Just take this <a href="https://github.com/femanov/pycx/tree/master/doc/cx_build">scripts</a>.
 make_all.sh - to make CX, clean_all.sh - to clean it and makelog.sh - to make build log for
-Dmitry Bolkhovitianov if build unsuccessful.<br> Put this scripts to you CX dir, change CXDIR
-variable inside make_all.sh, clean_all.sh and build CX.<br>
-<br>
+Dmitry Bolkhovitianov if build unsuccessful.  
+Put this scripts to you CX dir, change CXDIR variable inside make_all.sh, clean_all.sh and build CX.
+
 After successful build:
-<ul>
-<li>all libraries in 4cx/src/lib ready and you can build you C apps for cx with them,</li>
-<li>CXv4 server ready to work, 4cx/src/programs/server/cxsd - is a deamon to run,</li>
-<li>you can use cdaclient for some command line tests 4cx/src/programs/utils/cdaclient </li>
-</ul>
-<br>
+
+* all libraries in 4cx/src/lib ready and you can build you C apps for cx with them,
+* CXv4 server ready to work, 4cx/src/programs/server/cxsd - is a deamon to run,
+* you can use cdaclient for some command line tests 4cx/src/programs/utils/cdaclient
+
 Let's consider how to config and run CX server. To ran a server you need two config files -
 xxx.devlist and xxx.conf. conf-file is a general server config, use the one from
 <a href="test_servers">here</a> and edit a path to drives inside.
 devlist - contains a description of server's channels.
 In CXv4 channels are typed and can have int number of elements.
 the following types are supported:
-<br>
-<table border="1">
-    <tr><th>type</th><th>code</th></tr>
-    <tr><td>int8</td><td>b</td></tr>
-    <tr><td>int16</td><td>h</td></tr>
-    <tr><td>int32</td><td>i</td></tr>
-    <tr><td>int64</td><td>q</td></tr>
-    <tr><td>float</td><td>s</td></tr>
-    <tr><td>double</td><td>d</td></tr>
-    <tr><td>text</td><td>t</td></tr>
-    <tr><td>utext</td><td>u</td></tr>
-</table>
-<br>
+
+type  | code
+-------------
+int8  | b
+int16 | h
+int32 | i
+int64 | q
+float | s
+double| d
+text  | t
+utext | u
+
 channels can be read and write kind and defined by groups (devices).
 It's fully considered in bolkhov's docs 4cx/src/doc/cxsd-devlist.ru.html
 to define a device: you need to write a line to devlist file:<BR>
-<BR>
+
 dev NAME noop 100r200i -<br>
 <br>
 This means yo defines a device with name "NAME", driver "noop",
