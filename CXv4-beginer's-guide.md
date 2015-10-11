@@ -44,16 +44,16 @@ devlist - contains a description of server's channels.
 In CXv4 channels are typed and can have int number of elements.
 the following types are supported:
 
-type  | code
--------------
-int8  | b
-int16 | h
-int32 | i
-int64 | q
-float | s
-double| d
-text  | t
-utext | u
+|type  | code  |
+|------|------:|
+|int8  | b     |
+|int16 | h     |
+|int32 | i     |
+|int64 | q     |
+|float | s     |
+|double| d     |
+|text  | t     |
+|utext | u     |
 
 channels can be read and write kind and defined by groups (devices).
 It's fully considered in bolkhov's docs 4cx/src/doc/cxsd-devlist.ru.html
