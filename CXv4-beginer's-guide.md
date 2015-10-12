@@ -26,7 +26,7 @@ But I have my own work and do not want to install any distributions to work...Ok
 * **bpms** - bpms by Rogovsky
 
 Now you need to build CX... there is some docs: 4cx/src/doc/ and cx/src/doc/short.html for CXv2.
-But it will take some time to cut through...Just take this <a href="https://github.com/femanov/pycx/tree/master/doc/cx_build">scripts</a>.
+But it will take some time to cut through...Just take this [scripts](https://github.com/femanov/pycx/tree/master/tests_exampls/cx_build) and edit its.
 make_all.sh - to make CX, clean_all.sh - to clean it and makelog.sh - to make build log for
 Dmitry Bolkhovitianov if build unsuccessful.  
 Put this scripts to you CX dir, change CXDIR variable inside make_all.sh, clean_all.sh and build CX.
