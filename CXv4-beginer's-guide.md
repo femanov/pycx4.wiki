@@ -16,14 +16,14 @@ Don't forget to eat his brain.
 
 So you get a CX copy? It's usually located in $HOME/work like in bolkhov's machine or archive.
 But I have my own work and do not want to install any distributions to work...Ok. just create any dir you want and put there following dirs from bolkhov's work:
-* 4cx - CXv4 it self, you going to work with
-* hw4cx - drivers, basic screens
-* sw4cx - control rooms software
-* cx - CXv2, some parts of it in use yet. May be needed to access old servers
-* v2hw - CXv2 drivers,
-* qult - CXv2 control room software
-* uspci - driver for PCI
-* bpms - bpms by Rogovsky
+* **4cx** - CXv4 it self, you going to work with
+* **hw4cx** - drivers, basic screens
+* **sw4cx** - control rooms software
+* **cx** - CXv2, some parts of it in use yet. May be needed to access old servers
+* **v2hw** - CXv2 drivers,
+* **qult** - CXv2 control room software
+* **uspci** - driver for PCI
+* **bpms** - bpms by Rogovsky
 
 Now you need to build CX... there is some docs: 4cx/src/doc/ and cx/src/doc/short.html for CXv2.
 But it will take some time to cut through...Just take this <a href="https://github.com/femanov/pycx/tree/master/doc/cx_build">scripts</a>.
@@ -38,8 +38,7 @@ After successful build:
 * you can use cdaclient for some command line tests 4cx/src/programs/utils/cdaclient
 
 Let's consider how to config and run CX server. To ran a server you need two config files -
-xxx.devlist and xxx.conf. conf-file is a general server config, use the one from
-<a href="test_servers">here</a> and edit a path to drives inside.
+xxx.devlist and xxx.conf. conf-file is a general server config. Use the one from [examples](https://github.com/femanov/pycx/tree/master/tests_exampls/test_servers) and edit a path to drives inside.
 devlist - contains a description of server's channels.
 In CXv4 channels are typed and can have int number of elements.
 the following types are supported:
