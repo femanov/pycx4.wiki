@@ -1,6 +1,5 @@
-<h1>schan class</h1>
-Inheritance chain: cda_object -> cda_base_chan -> cda_sigbase_chan -> schan <br>
-<BR>
+**Inheritance chain:** cda_object -> cda_base_chan -> schan  
+
 This class is single value typed channel.<BR>
 Instances of this class registers required cda events to track time/value of
 selected control system channel. You can get information about channel trough it's properties.
