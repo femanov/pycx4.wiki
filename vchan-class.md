@@ -1,4 +1,4 @@
-Inheritance chain: cda_object -> cda_base_chan -> cda_sigbase_chan -> vchan <br>
+Inheritance chain: cda_object -> cda_base_chan -> vchan
 <BR>
 This class is vector channel.<BR>
 Instances of this class registers required cda events to track time/value of
