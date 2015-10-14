@@ -1,4 +1,4 @@
-Welcome to the pycx!
+Welcome to the pycx4!
 
 The project is intend to give a high performance Python bindings of CX control system framework.
 
