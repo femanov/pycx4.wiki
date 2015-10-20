@@ -25,6 +25,9 @@ But I have my own work and do not want to install any distributions to work...Ok
 * **uspci** - driver for PCI
 * **bpms** - bpms by Rogovsky
 
+Following software is required to build CX: motif, motif-devel, libXpm libXpm-devel, qt-devel, m4, ...
+Install it if needed. 
+
 Now you need to build CX... there is some docs: 4cx/src/doc/ and cx/src/doc/short.html for CXv2.
 But it will take some time to cut through...Just take this [scripts](https://github.com/femanov/pycx/tree/master/tests_exampls/cx_build) and edit its.
 make_all.sh - to make CX, clean_all.sh - to clean it and makelog.sh - to make build log for
