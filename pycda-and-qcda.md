@@ -28,7 +28,7 @@ pycda few times faster than qcda depending on test conditions and hardware
 
 C cda provide a set of functions to operate with contecxts and channels.
 First you have to create context which stores default name prefix and has some servers-timing callbacks.
-Than you can populate context with channels - io units which give you interface to data
+Than you can populate context with channels - i/o units which give you interface to data
 (read/write, callback for events like data update).
 
 This logic propagated to Python, but there are few differences:
@@ -38,10 +38,10 @@ This logic propagated to Python, but there are few differences:
 * cda formulas are not implemented yet.
 
 ### module reference
-<h4>pycda specific reference</h4>
-[py_sl_main_loop()]() - run CX scheduler main loop. Use it to start main loop of pycda app.
-[py_sl_break()]() - break CX scheduler main loop. CX sheduler do not know about python's [sis.exit()](), and will ignore it. Use this function instead<br>
-[cda_signal](cda_signal) - multi-callback-handler class. it's interface looks like pyqtSignals, but there are some significant differences. For simple use there are `connect(python-callable)` and `disconnect(python-callable)` methods.
+####pycda specific reference
+[`py_sl_main_loop()`]() - run CX scheduler main loop. Use it to start main loop of pycda app.
+[`py_sl_break()`]() - break CX scheduler main loop. CX sheduler do not know about python's [sys.exit()](), and will ignore it. Use this function instead<br>
+[`cda_signal`](cda_signal) - multi-callback-handler class. it's interface looks like pyqtSignals, but there are some significant differences. For simple use there are `connect(python-callable)` and `disconnect(python-callable)` methods.
 
 #### pycda and qcda common classes and functions
 
