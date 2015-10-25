@@ -39,22 +39,22 @@ This logic propagated to Python, but there are few differences:
 
 ### module reference
 ####pycda specific reference
-[`py_sl_main_loop()`]() - run CX scheduler main loop. Use it to start main loop of pycda app.
-[`py_sl_break()`]() - break CX scheduler main loop. CX sheduler do not know about python's [sys.exit()](), and will ignore it. Use this function instead<br>
+[`py_sl_main_loop()`]() - run CX scheduler main loop. Use it to start main loop of pycda app.  
+[`py_sl_break()`]() - break CX scheduler main loop. CX sheduler do not know about python's [sys.exit()](), and will ignore it. Use this function instead  
 [`cda_signal`](cda_signal) - multi-callback-handler class. it's interface looks like pyqtSignals, but there are some significant differences. For simple use there are `connect(python-callable)` and `disconnect(python-callable)` methods.
 
 #### pycda and qcda common classes and functions
 
-[cda_context](cda_context-context) - cda context class  
-[sdchan(name, context=None)](sdchan-class) - scalar double channel class  
-[schan(name, context=None, dtype=CXDTYPE_DOUBLE)](schan-class) - general scalar channel class  
-[vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)](vchan-class) - vector channel class  
+['cda_context'](cda_context-context) - cda context class  
+['sdchan(name, context=None)'](sdchan-class) - scalar double channel class  
+['schan(name, context=None, dtype=CXDTYPE_DOUBLE)'](schan-class) - general scalar channel class  
+['vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)'](vchan-class) - vector channel class  
 
 Common for all channels:  
-**val** - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
-**time** - server provided update time, int64 in microseconds from unix epoch  
-**setValue(value)** - function to set a value (number for scalars or numpy array for vchan)  
-**valueMeasured, valueChanged** - signals to connect your callbacks  
+'val' - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
+'time' - server provided update time, int64 in microseconds from unix epoch  
+'setValue(value)' - function to set a value (number for scalars or numpy array for vchan)  
+'valueMeasured, valueChanged' - signals to connect your callbacks  
 
 CX dtype - is a specially coded int, is's better to use following constants:  
 ```
@@ -72,8 +72,8 @@ PY_CXDTYPE_TEXT
 PY_CXDTYPE_UCTEXT
 ```
 There are also some cython-only classes (python-unusable):  
-**cda_object** - generalized cda object with callback data keeping. Base class for cda_context and cda_base_chan.  
-**cda_base_chan** - base class for all channel classes.
+'cda_object' - generalized cda object with callback data keeping. Base class for cda_context and cda_base_chan.  
+'cda_base_chan' - base class for all channel classes.
 
 Examples:  
 simple pycda example:  
