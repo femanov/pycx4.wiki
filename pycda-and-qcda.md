@@ -45,16 +45,16 @@ This logic propagated to Python, but there are few differences:
 
 #### pycda and qcda common classes and functions
 
-['cda_context'](cda_context-context) - cda context class  
-['sdchan(name, context=None)'](sdchan-class) - scalar double channel class  
-['schan(name, context=None, dtype=CXDTYPE_DOUBLE)'](schan-class) - general scalar channel class  
-['vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)'](vchan-class) - vector channel class  
+[`cda_context`](cda_context-context) - cda context class  
+[`sdchan(name, context=None)`](sdchan-class) - scalar double channel class  
+[`schan(name, context=None, dtype=CXDTYPE_DOUBLE)`](schan-class) - general scalar channel class  
+[`vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)`](vchan-class) - vector channel class  
 
 Common for all channels:  
-'val' - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
-'time' - server provided update time, int64 in microseconds from unix epoch  
-'setValue(value)' - function to set a value (number for scalars or numpy array for vchan)  
-'valueMeasured, valueChanged' - signals to connect your callbacks  
+`val` - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
+`time` - server provided update time, int64 in microseconds from unix epoch  
+`setValue(value)` - function to set a value (number for scalars or numpy array for vchan)  
+`valueMeasured, valueChanged` - signals to connect your callbacks  
 
 CX dtype - is a specially coded int, is's better to use following constants:  
 ```
