@@ -6,12 +6,19 @@ This class implements python's string input/output over CXv4. Instances of this 
 properties:
 inherited:
 `int max_nelems` - max number of elements, default is 1024
+
 `cda_dataref_t ref` - cda channel's id
+
 `cxdtype_t dtype` - cx data type
+
 `str name` - channel name (not full)
+
 `object context` - context
+
 `int64 time` - server-provided time of last value, us from UNIX epoch
+
 `int64 prev_time` - server-provided time of previous value, us from UNIX epoch
+
 `size_t itemsize` - value size, bytes
 
 self-defined:
