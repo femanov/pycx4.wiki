@@ -2,6 +2,8 @@ cda_object -> cda_base_chan -> strchan
 
 This class implements python's string input/output over CXv4. Instances of this class registers required cda events to track time/value of selected control system channel. You can get information about channel trough it's properties. **All the properties are read-only**. It's an error if you try to assign properties If you need a notifications use instance signals.
 
+strchan is a vector chan, 
+
 
 properties:
 inherited:
