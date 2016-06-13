@@ -28,6 +28,7 @@ if val != prev_val then value changed.
 
 Signals:  
 `valueMeasured(self)` - emitted when new value arrived
+
 `valueChanged(self)` - emitted when value changed  
 
 Signals can be cda_signal or pyqtSignal depending on what you use pycda or cda. schan don't inherit Qobject in qcda, encapsulation is used to bring pyqtSignals to channel-like classes. Instance that emitted a signal will be passed as only argument to connected functions. Double in methods means that what ever you give will be casted to channel dtype. If it's not possible it's an error.
