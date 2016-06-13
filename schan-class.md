@@ -21,6 +21,7 @@ self-defined:
 Methods:  
 `__cinit__(self, str name, object context=None, cxdtype_t dtype=CXDTYPE_DOUBLE)`
 `__str__(self)`
+
 `setValue(self, value)` - request to set channel value, value is casted to type you select on instantiation
 
 if val != prev_val then value changed.
