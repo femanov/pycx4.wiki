@@ -1,4 +1,4 @@
-cdaclient - is a part of CX and first tool to check something with CX.
+cdaclient - is a part of CX and first tool to check something with CX. Located in /cx/4cx/src/programs/utils/
 
 ```
 % cdaclient -h
