@@ -16,3 +16,9 @@ Options:
   -T DURATION -- how many seconds to run (time limit)
   -h  show this help
 ```
+
+In addition:
+
+1) vector channel name: @t1024:name, where name is channel name, t1024 - is type and maximum number of elements (t - text, 1024 elementa)
+
+2) cdaclient can operate with many channels. Provide coma-separated list to do this.
