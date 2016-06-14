@@ -59,34 +59,35 @@ the following types are supported:
 
 channels can be read and write kind and defined by groups (devices).
 It's fully considered in bolkhov's docs 4cx/src/doc/cxsd-devlist.ru.html
-to define a device: you need to write a line to devlist file:<BR>
+to define a device: you need to write a line to devlist file:
 
-dev NAME noop 100r200i -<br>
-<br>
+```dev NAME noop 100r200i```
+
 This means yo defines a device with name "NAME", driver "noop",
 device has 100 read-kind channels of 200 int32 values each. When you start the server
 it alloc a memory for channels - 100 * 200 * 4b = 80000b for this line. Client that listen
 to all this channels will also alloc this amount memory. Don't write too big numbers to
-channel config - it can make you out of memory.<br>
+channel config - it can make you out of memory.
+
 Read and write kind if channels - are not really read and write for user. It's considered like
 read and write for driver/hardware or for simulation mode of server.
-In simulation mode server will continuously change value of read channels and wil not touch write<br>
-<br>
-Driver noop means postbox-driver, it just keeps what you put in.<br>
-<br>
+
+In simulation mode server will continuously change value of read channels and will not touch write
+Driver noop means postbox-driver, it just keeps what you put in.
+
 A name for defined above channels are NAME. It's channels named NAME.0 ... NAME.99,
-names are case insensitive. It's possible to add a name and units for some channel in devlist file:<br>
-<br>
-cpoint linmag.lens10.Iset  name.0 units:A
-<br>
-The line above will create alternative name "linmag.lens10.Iset" for "name.0".<br>
-<br>
+names are case insensitive. It's possible to add a name and units for some channel in devlist file:
+
+```cpoint linmag.lens10.Iset  name.0 units:A```
+
+The line above will create alternative name "linmag.lens10.Iset" for "name.0".
+
 There are some test devlists and scripts for running servers <a href="test_servers">here</a>
 and look server's help with "cxsd -h" command.
-<br>
+
 Full manual on naming can be found at 4cx/src/doc/misc_notes.html.
-Small summary of it:<br>
-Full channel names looks like <b>PROTOCOL::SERVER:N.CHANNEL_NAME@OPTIONS</b><br>
+Small summary of it:
+Full channel names looks like <b>PROTOCOL::SERVER:N.CHANNEL_NAME@OPTIONS</b>
 Protocols: CX, V2CX, INSRV (internal for driver-server), LOCAL (internal for monolitic app),
 VCAS (partly implemented), EPICS (not implemented). No "PROTOCOL::" = "CX::".<BR>
 SERVER:0 - is a network name or ip of you machine and server number.
