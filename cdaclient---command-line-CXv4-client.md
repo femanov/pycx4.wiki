@@ -19,7 +19,7 @@ Options:
 
 In addition:
 
-1) vector channel name: @t1024:name, where name is channel name, t1024 - is type and maximum number of elements (t - text, 1024 elementa). Refere [CX beginner's guide](CXv4-beginer's-guide) for supported data types symbols.
+1) vector channel name: @t1024:name, where name is channel name, t1024 - is type and maximum number of elements (t - text, 1024 elements). Refere [CX beginner's guide](CXv4-beginer's-guide) for supported data types symbols.
 
 2) cdaclient can operate with many channels. Provide space-separated list to do this.
 
