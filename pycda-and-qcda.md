@@ -8,7 +8,9 @@ the same API. There are few differences:
 * Run application main loop (event loop):
 
 for PyQt app:
-```python
+```
+   from PyQt4 import QtCore
+ 
    app = QtCore.QCoreApplication(sys.argv)
    (...your code here...)
    app.exec_()
