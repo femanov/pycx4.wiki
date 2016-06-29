@@ -17,13 +17,14 @@ for PyQt app:
 ```    
 for console app:
 
-```python
-   (...your code here...)
-   pycda.py_sl_main_loop()
 ```
-* Signals are `pyqtSignal` for Qt-version, and `cda_signal` for console version. `cda_cignal` interface is like `pyqtSignal` one - connect, disconnect and emit with the same usage way. But two `cda_cignal` can't be directly connected and `cda_cignal` always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
+   import pycx4.scheduler as sl
+   (...your code here...)
+   sl.main_loop()
+```
+* Signals are `pyqtSignal` for Qt-version, and `sl.Signal` for console version. `sl.Signal` interface is like `pyqtSignal` one - connect, disconnect and emit with the same usage way. But two `sl.Signal` can't be directly connected and `sl.Signal` always emitted with one parameter (which is python's object - used to pass reference to sender). This similarity made in order to make console code compatible to Qt's one and avoid possible programmer confusion.
 
-Current implementation of `cda_signal` quite low level and performance-optimized. It don't keep a python's references to connected functions, and check if the function is callable only when you connecting it. Destruction of connected function will crash you program.
+Current implementation of `sl.Signal` quite low level and performance-optimized. It don't keep a python's references to connected functions, and check if the function is callable only when you connecting it. Destruction of connected function will crash you program.
 
 pycda few times faster than qcda depending on test conditions and hardware
 
