@@ -8,14 +8,14 @@ the same API. There are few differences:
 * Run application main loop (event loop):
 
 for PyQt app:
-```
-   from PyQt4 import QtCore
- 
-   app = QtCore.QCoreApplication(sys.argv)
-   (...your code here...)
-   app.exec_()
-```
+    ```from PyQt4 import QtCore
+    
+    app = QtCore.QCoreApplication(sys.argv)
+    (...your code here...)
+    app.exec_()
+    ```
 for console app:
+
 ```python
    (...your code here...)
    pycda.py_sl_main_loop()
