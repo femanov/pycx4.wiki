@@ -49,7 +49,7 @@ This logic propagated to Python, but there are few differences:
 
 #### pycda and qcda common classes and functions
 
-[`Context`](Context) - cda context class  
+[`Context`](Context-class) - cda context class  
 [`sdchan(name, context=None)`](sdchan-class) - scalar double channel class  
 [`schan(name, context=None, dtype=CXDTYPE_DOUBLE)`](schan-class) - general scalar channel class  
 [`vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)`](vchan-class) - vector channel class  
