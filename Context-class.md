@@ -1,4 +1,4 @@
-**Inheritance chain:** cda_object -> cda_context
+Inherits **CdaObject**
 
 This class represents cda context.
 
