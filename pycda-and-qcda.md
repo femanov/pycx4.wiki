@@ -50,9 +50,9 @@ This logic propagated to Python, but there are few differences:
 #### pycda and qcda common classes and functions
 
 [`Context`](Context-class) - cda context class  
-[`sdchan(name, context=None)`](sdchan-class) - scalar double channel class  
-[`schan(name, context=None, dtype=CXDTYPE_DOUBLE)`](schan-class) - general scalar channel class  
-[`vchan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)`](vchan-class) - vector channel class  
+[`DChan(name, context=None)`](DChan-class) - scalar double channel class  
+[`Chan(name, context=None, dtype=CXDTYPE_DOUBLE)`](Chan-class) - general scalar channel class  
+[`VChan(name, context=None, dtype=CXDTYPE_DOUBLE, max_nelems=1)`](VChan-class) - vector channel class  
 
 Common for all channels:  
 `val` - a channel last-known value (will return corresponding python's type or numpy array for vchan)  
@@ -62,22 +62,22 @@ Common for all channels:
 
 CX dtype - is a specially coded int, is's better to use following constants:  
 ```
-PY_CXDTYPE_INT8
-PY_CXDTYPE_INT16
-PY_CXDTYPE_INT32
-PY_CXDTYPE_INT64
-PY_CXDTYPE_UINT8
-PY_CXDTYPE_UINT16
-PY_CXDTYPE_UINT32
-PY_CXDTYPE_UINT64
-PY_CXDTYPE_SINGLE
-PY_CXDTYPE_DOUBLE
-PY_CXDTYPE_TEXT
-PY_CXDTYPE_UCTEXT
+CXDTYPE_INT8
+CXDTYPE_INT16
+CXDTYPE_INT32
+CXDTYPE_INT64
+CXDTYPE_UINT8
+CXDTYPE_UINT16
+CXDTYPE_UINT32
+CXDTYPE_UINT64
+CXDTYPE_SINGLE
+CXDTYPE_DOUBLE
+CXDTYPE_TEXT
+CXDTYPE_UCTEXT
 ```
 There are also some cython-only classes (python-unusable):  
-'cda_object' - generalized cda object with callback data keeping. Base class for cda_context and cda_base_chan.  
-'cda_base_chan' - base class for all channel classes.
+'CdaObject' - generalized cda object with callback data keeping. Base class for Context and BaseChan.  
+'BaseChan' - base class for all channel classes.
 
 Examples:  
 simple pycda example:  
@@ -95,10 +95,10 @@ signal.signal(signal.SIGINT, signal.SIG_DFL)
 def printval(chan):
     print chan.val
 
-chan = cda.schan("localhost:1.name.0") # register a channel with given name
-chan.valueMeasured.connect(printval)   # connect our collback to channel's signal
+chan = cda.Chan("localhost:1.name.0") # register a channel with given name
+chan.valueMeasured.connect(printval)   # connect our callback to channel's signal
 
-cda.py_sl_main_loop() # run main loop
+cda.main_loop() # run main loop
 ```
 The same example for Qt:
 ```python
@@ -119,7 +119,7 @@ def printval(chan):
 
 app = QtCore.QCoreApplication(sys.argv) # first you need Qt app
 
-chan = cda.schan("localhost:1.name.0") # register a channel with given name
+chan = cda.Chan("localhost:1.name.0") # register a channel with given name
 chan.valueMeasured.connect(printval)   # connect our collback to channel's signal
 
 sys.exit(app.exec_()) # run main loop
