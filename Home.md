@@ -1,5 +1,5 @@
 ##*Welcome to the pycx4!*
-The project is intend to give a high performance Python bindings of CX control system framework. If you need, [get started with CX](CXv4-beginer's-guide). Hereinafter it'is assumed that reader has basic knowledge in Linux, Python, and CX.
+The project is intend to give a high performance Python bindings of CX control system framework. If you need, [get started with CX](CXv4-beginer's-guide). Herein after it'is assumed that reader has basic knowledge in Linux, Python, and CX.
 
 ## Required environment:
 * CX version 4, compiled for you machine.
