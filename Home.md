@@ -5,7 +5,9 @@ The project is intend to give a high performance Python bindings of CX control s
 * CX version 4, compiled for you machine.
 * Python 2.6+/3+
 * numpy 1.7 +
-* Qt4 PyQt4 for binding to PyQt apps (was tested and working with Qt5 PyQt5, but required to build Qcxscheduler with Qt5, that's not yes automated in CX)
+* For qcda: Qt4 PyQt4 for binding to PyQt4 apps
+* For q5cda: Qt5 PyQt5 for binding to PyQt5 apps
+
 
 ## Installation
 1. Build CXv4 in $HOME/work or $HOME/cx or $HOME/control_system or set $CXDIR=(path_to_your_CX) 
