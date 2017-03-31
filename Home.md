@@ -5,8 +5,8 @@ The project is intend to give a high performance Python bindings of CX control s
 * CX version 4, compiled for you machine.
 * Python 2.6+/3+
 * numpy 1.7 +
-* For qcda: Qt4 PyQt4 for binding to PyQt4 apps
-* For q5cda: Qt5 PyQt5 for binding to PyQt5 apps
+* For qcda: Qt4 and PyQt4 for binding to PyQt4 apps
+* For q5cda: Qt5 and PyQt5 for binding to PyQt5 apps
 
 
 ## Installation
