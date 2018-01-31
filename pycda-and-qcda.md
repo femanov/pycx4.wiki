@@ -1,15 +1,17 @@
 ## User's manual
 
 ### general notes
-There are console and Qt versions of extension, named pycda and qcda, wich provide almost
+There are CX main loop and Qt versions of extension, named pycda and q4cda/q5cda, wich provide almost
 the same API. There are few differences:
 
-* Import the one you need. `import pycda` or `import qcda`
+* Import the one you need. Use `import pycda` for CX main loop based module or `import q4cda` `import q5cda` for Qt4/Qt5 versions. Modules mentioned above are binary therefor it's not possible to make q4cda/q5cda as single portable Qt module. Since we need to make apps compatible with both Qt versions there are pure python qcda submodule which looks which PyQt is imported or try to import any version, then load appropriate qXcda. So it can be used as:
+`from qcda import cda` 
+
 * Run application main loop (event loop):
 
 for PyQt app:
 ```
-    from PyQt4 import QtCore
+    from PyQt5 import QtCore
     
     app = QtCore.QCoreApplication(sys.argv)
     (...your code here...)
@@ -17,6 +19,8 @@ for PyQt app:
 ```    
 for console app:
 
+
+# Need to rewrite following 
 ```
    import pycx4.scheduler as sl
    (...your code here...)
