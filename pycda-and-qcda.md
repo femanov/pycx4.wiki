@@ -1,11 +1,14 @@
 ## User's manual
 
 ### general notes
-There are CX main loop and Qt versions of extension, named pycda and q4cda/q5cda, wich provide almost
+There are CX main loop and Qt versions of extension, named pycda and qcda(q4cda/q5cda), wich provide almost
 the same API. There are few differences:
 
-* Import the one you need. Use `import pycda` for CX main loop based module or `import q4cda` `import q5cda` for Qt4/Qt5 versions. Modules mentioned above are binary therefor it's not possible to make q4cda/q5cda as single portable Qt module. Since we need to make apps compatible with both Qt versions there are pure python qcda submodule which looks which PyQt is imported or try to import any version, then load appropriate qXcda. So it can be used as:
-`from qcda import cda` 
+* Import the one you need. Use `import pycx4.pycda as cda` for CX main loop based module or `import pycx4.qcda as cda` for Qt4/Qt5 versions. Modules q4cda/q5cda are binary therefor it's not possible to make them a single portable Qt module. Since we need to make apps compatible with both Qt versions there are pure python qcda submodule which looks which PyQt is imported or try to import any version, then load appropriate qXcda to qcda namespace.
+
+* pycda brings main_loop and break_ wrapper functions to control CX scheduler main loop, while with qcda you need to take it from pyqt.
+
+* pycda implements Timer and Signal classes - Qt-like ones for CX scheduler
 
 * Run application main loop (event loop):
 
@@ -16,9 +19,9 @@ for PyQt app:
     app = QtCore.QCoreApplication(sys.argv)
     (...your code here...)
     app.exec_()
-```    
+```
+    
 for console app:
-
 
 # Need to rewrite following 
 ```
