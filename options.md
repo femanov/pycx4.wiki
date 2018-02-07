@@ -1,4 +1,8 @@
-Options can be passed as kwargs to any context or channel on creation.
+Options can be passed as kwargs to any context or channel on creation. Flag options are false by default
+
+**context options:**
+* `other_opp_flag` - Don't support CXCF_FLAG_OTHEROP rflag
+* `ignore_update` - Ignore UPDATE events (intended for cx-starter)
 
 **channels options:**
 * `private` - Force registration of distinct dataref, even if this name is already present; additionally, later registrations wouldn't alias to this one
