@@ -1,6 +1,6 @@
 Options can be passed as kwargs to any context or channel on creation.
 
-channels options:
+**channels options:**
 private - Force registration of distinct dataref, even if this name is already present; additionally, later registrations wouldn't alias to this one
 no_rd_conv - Don't perform {R,D}-conversion
 shy - Drop written-but-not-sent data upon disconnects
