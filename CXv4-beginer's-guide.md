@@ -57,6 +57,8 @@ the following types are supported:
 |text  | t     |
 |utext | u     |
 
+uints are also supported
+
 channels can be read and write kind and defined by groups (devices).
 It's fully considered in bolkhov's docs 4cx/src/doc/cxsd-devlist.ru.html
 to define a device: you need to write a line to devlist file:
