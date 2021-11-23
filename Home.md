@@ -3,7 +3,7 @@ The project is intend to give a high performance Python bindings of CX control s
 
 ## Required environment:
 * CX version 4, compiled for you machine.
-* Python 2.7+/3+
+* Python 3+
 * numpy 1.7 +
 * PyQt4 and/or PyQt5 if you for Qt-based apps
 
